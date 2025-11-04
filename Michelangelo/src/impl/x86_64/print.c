@@ -1,90 +1,95 @@
 #include "print.h"
 
-// Screen dimensions
-const static unsigned int NUM_COLS = 80;
-const static unsigned int NUM_ROWS = 25;
+/*Part to print code in the terminal
+* Needs refactoring to add scorlling if the height is maxed out
+* add insert of caraters inside already written line
+* other way to do it instead of declaring a struct store in uint16_t 
+* with first half char and second half color (all in uint8_t then)  
+*/
+const static size_t NUM_COLS = 80;
+const static size_t NUM_ROWS = 25;
 
-// Character struct
 struct Char {
-    unsigned char character;
-    unsigned char color;
+    uint8_t character;
+    uint8_t color;
 };
 
-// VGA buffer
 struct Char* buffer = (struct Char*) 0xb8000;
-unsigned int col = 0;
-unsigned int row = 0;
-unsigned char color = PRINT_COLOR_WHITE | (PRINT_COLOR_BLACK << 4);
+size_t col = 0;
+size_t row = 0;
+uint8_t color = PRINT_COLOR_WHITE | PRINT_COLOR_BLACK << 4;
 
-// Clear a single row
-void clear_row(unsigned int r) {
-    struct Char empty = { ' ', color };
-    unsigned int c;
-    for(c = 0; c < NUM_COLS; c++){
-        buffer[c + NUM_COLS * r] = empty;
+void clear_row(size_t row){
+    struct Char empty = (struct Char){
+        .character = ' ',
+        .color = color,
+    };
+    
+    for(size_t col = 0; col < NUM_COLS; col++){
+        buffer[col + NUM_COLS * row] = empty;
     }
 }
 
-// Clear the whole screen
 void print_clear() {
-    unsigned int r;
-    for(r = 0; r < NUM_ROWS; r++){
-        clear_row(r);
+    for(size_t i = 0; i < NUM_ROWS; i++){
+        clear_row(i);
     }
 }
 
-// Scroll or move to new line
+
 void print_newline() {
     col = 0;
 
-    if(row < NUM_ROWS - 1){
+    if (row < NUM_ROWS - 1){
         row++;
         return;
     }
 
-    unsigned int r, c;
-    for(r = 1; r < NUM_ROWS; r++){
-        for(c = 0; c < NUM_COLS; c++){
-            buffer[c + NUM_COLS * (r - 1)] = buffer[c + NUM_COLS * r];
+    for(size_t row = 1; row < NUM_ROWS; row++){
+        for(size_t col = 0; col < NUM_COLS; col++){
+            struct Char character = buffer[col + NUM_COLS * row];
+            buffer[col + NUM_COLS * (row - 1)] = character;
         }
     }
 
-    clear_row(NUM_ROWS - 1);
+    clear_row(NUM_COLS - 1);
 }
 
-// Print a single character
 void print_char(char character){
     if(character == '\n'){
         print_newline();
         return;
     }
 
-    if(col >= NUM_COLS){
+    if(col > NUM_COLS){
         print_newline();
     }
 
     buffer[col + NUM_COLS * row] = (struct Char){
-        (unsigned char) character,
-        color
+        .character = (uint8_t) character,
+        .color = color,
     };
 
     col++;
 }
 
-// Print a string
 void print_str(char* str){
-    unsigned int i = 0;
-    while(1){
-        char character = str[i];
+    for(size_t i = 0; 1; i++){
+        char character = (uint8_t)str[i];
+    
         if(character == '\0'){
             return;
         }
+
         print_char(character);
-        i++;
     }
 }
 
-// Set the current color
-void print_set_color(unsigned char foreground, unsigned char background){
+uint8_t print_set_color(uint8_t foreground, uint8_t background){
     color = foreground + (background << 4);
+    return color;
+}
+
+uint16_t vga_entry(unsigned char uc, uint8_t color) {
+	return (uint16_t) uc | (uint16_t) color << 8;
 }
