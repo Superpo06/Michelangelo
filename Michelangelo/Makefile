@@ -56,3 +56,16 @@ clean:
 	find src/impl/kernel -name '*.o' -delete 2>/dev/null || true
 	find src/impl/x86_64 -name '*.o' -delete 2>/dev/null || true
 	echo "Clean complete."
+
+.PHONY: debug
+debug:
+	@echo ""
+	@echo "Kernel sources:"
+	@echo "$(kernel_source_files)"
+	@echo ""
+	@echo "x86_64 sources:"
+	@echo "$(x86_64_c_source_files)"
+	@echo ""
+	@echo "x86_64 objects:"
+	@echo "$(x86_64_c_object_files)"
+	@echo ""
