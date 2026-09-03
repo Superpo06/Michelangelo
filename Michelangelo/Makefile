@@ -2,7 +2,7 @@
 CFLAGS?=-c -ffreestanding -m64 -O0
 
 # Add mandatory options to CFLAGS:
-CFLAGS:=$(CFLAGS) -Wall -Wextra
+CFLAGS:=$(CFLAGS) -Wall -Wextra -D__is_libk
 
 # Kernel sources
 kernel_source_files := $(shell find src/impl/kernel -name '*.c')

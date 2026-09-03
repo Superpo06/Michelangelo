@@ -43,19 +43,46 @@ enum{
     PRINT_COLOR_WHITE = 15,
 };
 
-void clear_row(size_t row);
-void clear_screen() ;
-void scroll(size_t lines);
-void putchr_colored(size_t x, size_t y, char c, uint8_t color);
-void putchr(size_t x, size_t y, char c);
-void putc(char c);
-void puts(char* str);
-void putcolor(size_t x, size_t y, uint8_t color);
-uint8_t getchar(size_t x, size_t y);
-uint8_t getcolor(size_t x, size_t y);
+static const size_t NUM_COLS = 80;
+static const size_t NUM_ROWS = 25;
+
+struct Char {
+    uint8_t character;
+    uint8_t color;
+};
+
+extern volatile struct Char* const vga_buffer;
+
+extern size_t col;
+extern size_t row;
+extern uint8_t terminal_color;
+
+static const char g_HexChars[] = "0123456789abcdef";
+
+void vga_out(char c, void* ctx);
+int putchar(int c);
+int puts(const char* str);
 void printf_unsigned(unsigned long long number, int radix);
 void printf_signed(long long number, int radix);
-void printf(const char* format, ...);
+int printf(const char* format, ...);
+int vprintf(const char* format, va_list args);
+void kvprintf_unsigned(void (*out)(char, void*), void* ctx, long long unsigned int number, int radix);
+void kvprintf_signed(void (*out)(char, void*), void* ctx, long long int number, int radix);
+
+int sprintf(char* buffer, const char* fmt, ...);
+/*char buf[64];
+
+sprintf(buf, "%d", 42);*/
+int vsprintf(char* buffer, const char* fmt, va_list args);
+int snprintf(char* buffer, size_t size, const char* fmt, ...);
+/*char buf[8];
+
+snprintf(buf, sizeof(buf),
+         "Hello world");*/
+int vsnprintf(char* buffer, size_t size, const char* fmt, va_list args);
+/*int fprintf(FILE* stream, const char* fmt, ...);
+int vfprintf(FILE* stream, const char* fmt, va_list args);*/
+int kvprintf(void (*out)(char, void*), void* ctx, const char* format, va_list args);
 
 #ifdef __cplusplus
 }

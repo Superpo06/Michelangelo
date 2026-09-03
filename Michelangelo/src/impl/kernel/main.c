@@ -1,8 +1,10 @@
 #include <libs/stdio.h>
 
 void kernel_main(void) {
-    clear_screen();
-    putc('A');
+    terminal_initialize();
+    terminal_clear();
+
+    terminal_writestring("[terminal_writestring]:OK");
 
     printf("Yousk2: Through heavens and earth, I alone am the honored one\n");
     int i = 0;
