@@ -1,0 +1,22 @@
+# Build output
+build/
+dist/
+
+# Compiled object files
+*.o
+*.a
+
+# OS images / binaries
+*.iso
+*.bin
+
+# Editor / IDE files
+.vscode/
+.idea/
+
+# C/C++ temporary files
+*.swp
+*.swo
+
+# OS files
+.DS_Store
