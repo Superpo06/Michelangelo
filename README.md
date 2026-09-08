@@ -4,9 +4,12 @@ docker gives the crosscompilation GCC
 grub serves for the multiboot loader
 qemu does the emulating of the disk
 
-to run  
+to compile from a docker container
 ```docker build buildenv -t le-log-machine``` 
 ```docker run --rm -it -v ${PWD}:/root/env le-log-machine``` 
 ```make build-x86_64``` 
 ```exit``` 
+to compile on linux env
+```make build HOST_BUILD=1```
+to run
 ```qemu-system-x86_64 -cdrom dist/x86_64/kernel.iso``` 
