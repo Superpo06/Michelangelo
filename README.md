@@ -17,4 +17,4 @@ to run
 ```qemu-system-x86_64 -cdrom dist/x86_64/kernel.iso``` 
 
 requirement for fedora
-```sudo dnf install gcc binutils nasm grub2-tools qemu-system-x86```
+```sudo dnf install gcc binutils nasm grub2-tools grub2-tools-extra xorriso qemu-system-x86```
