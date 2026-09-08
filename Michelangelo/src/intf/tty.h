@@ -3,9 +3,11 @@
 
 #include <stddef.h>
 #include <stdint.h>
+
 /* * VGA text-mode dimensions. */
 #define VGA_WIDTH 80
 #define VGA_HEIGHT 25
+
 /* * VGA color values. */
 typedef enum {
     PRINT_COLOR_BLACK = 0,
@@ -24,10 +26,12 @@ typedef enum {
     PRINT_COLOR_PINK = 13,
     PRINT_COLOR_YELLOW = 14,
     PRINT_COLOR_WHITE = 15 } vga_color_t;
+
 typedef struct Char {
     uint8_t character;
     uint8_t color;
 } Char;
+
 _Static_assert(sizeof(Char) == 2, "Char must be exactly 2 bytes");
 /* * Initialize the terminal. */
 void terminal_initialize(void);
